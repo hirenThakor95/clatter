@@ -73,7 +73,7 @@ Quit Clatter, delete it from Applications, and take it off the Input Monitoring 
 
 ## License
 
-You're free to use, change and share Clatter for anything noncommercial. Selling it, or using it to make money in any other way, isn't allowed. The full terms are the [PolyForm Noncommercial License 1.0.0](LICENSE.md).
+Clatter is under the [MIT License](LICENSE). Do what you like with it, as long as the copyright notice stays with it.
 
 ---
 
