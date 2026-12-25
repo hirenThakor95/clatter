@@ -2,6 +2,10 @@
 
 Makes your Mac's keyboard sound like a mechanical one. Clatter sits in the menu bar and plays a sound each time you press a key and again when you let it go, whichever app you're typing in.
 
+Hear all six sounds in 30 seconds. The video starts muted, so unmute it.
+
+https://github.com/user-attachments/assets/6c9bb7ed-3c4a-4443-aeed-ead3907aeae7
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/panel-dark.png">
   <img src="docs/panel-light.png" width="300" alt="The Clatter window: an on/off switch, six keyboard sounds to choose from, a volume slider, and a checkbox to open it at login.">
