@@ -1,0 +1,82 @@
+import AudioToolbox
+import ClatterKit
+import ClatterMixer
+import Foundation
+import Testing
+
+/// These use the Mac's real sound output, at zero volume.
+@Suite(.serialized, .enabled(if: hasSpeakers, "needs a sound output"))
+struct SoundPlayerTests {
+    private let player: SoundPlayer
+
+    init() {
+        player = SoundPlayer(idleSeconds: 0.3)
+        player.setVolume(0)
+        player.use(SwitchProfile.all[0])
+    }
+
+    private var startedCount: UInt32 { player.inspect { _, mixer in cl_mixer_started_count(mixer) }! }
+
+    private var isRunning: Bool {
+        player.inspect { unit, _ in
+            var running: UInt32 = 0, size: UInt32 = 4
+            AudioUnitGetProperty(unit, kAudioOutputUnitProperty_IsRunning, kAudioUnitScope_Global, 0, &running, &size)
+            return running != 0
+        }!
+    }
+
+    private func wait(upTo seconds: Double = 5, for condition: () -> Bool) async throws -> Bool {
+        let deadline = Date.now + seconds
+        while .now < deadline {
+            if condition() { return true }
+            try await Task.sleep(for: .milliseconds(5))
+        }
+        return false
+    }
+
+    @Test("A key that's reported twice sounds once")
+    func duplicates() async throws {
+        // The first sound can come too late while the speakers wake up, so wake them first.
+        player.play(KeyStroke(key: 49, phase: .press))
+        #expect(try await wait { isRunning })
+        try await Task.sleep(for: .milliseconds(300))
+        let before = startedCount
+
+        player.play(KeyStroke(key: 0, phase: .press))
+        player.play(KeyStroke(key: 0, phase: .press))
+        player.play(KeyStroke(key: 1, phase: .press))
+        player.play(KeyStroke(key: 0, phase: .release))
+        #expect(try await wait { startedCount == before + 3 })
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(startedCount == before + 3)
+
+        player.play(KeyStroke(key: 0, phase: .press))
+        #expect(try await wait { startedCount == before + 4 })
+    }
+
+    @Test("Lets go of the speakers when nobody's typing, and takes them back")
+    func idling() async throws {
+        #expect(!isRunning)
+        for _ in 0..<2 {
+            player.play(KeyStroke(key: 0, phase: .press))
+            #expect(try await wait { isRunning })
+            #expect(try await wait { !isRunning })
+        }
+    }
+
+    @Test("Without a switch chosen, keys are silent")
+    func noSwitch() {
+        let empty = SoundPlayer()
+        empty.play(KeyStroke(key: 0, phase: .press))
+        #expect(empty.inspect { _, mixer in cl_mixer_quiet_frames(mixer) + UInt64(cl_mixer_started_count(mixer)) } == 0)
+    }
+}
+
+private let hasSpeakers: Bool = {
+    var address = AudioObjectPropertyAddress(
+        mSelector: kAudioHardwarePropertyDefaultOutputDevice,
+        mScope: kAudioObjectPropertyScopeGlobal, mElement: kAudioObjectPropertyElementMain)
+    var device = AudioObjectID(kAudioObjectUnknown), size = UInt32(MemoryLayout<AudioObjectID>.size)
+    AudioObjectGetPropertyData(AudioObjectID(kAudioObjectSystemObject), &address, 0, nil, &size, &device)
+    return device != kAudioObjectUnknown
+}()
