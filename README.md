@@ -71,6 +71,10 @@ swift run -c release clatter-lab   # lists tools to measure, draw and export the
 
 Quit Clatter, delete it from Applications, and take it off the Input Monitoring list with the – button.
 
+## License
+
+You're free to use, change and share Clatter for anything noncommercial. Selling it, or using it to make money in any other way, isn't allowed. The full terms are the [PolyForm Noncommercial License 1.0.0](LICENSE.md).
+
 ---
 
 Cherry MX, Topre and IBM Model M belong to their owners. Clatter has nothing to do with them.
