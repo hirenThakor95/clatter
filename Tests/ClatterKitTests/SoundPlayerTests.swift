@@ -54,6 +54,51 @@ struct SoundPlayerTests {
         #expect(try await wait { startedCount == before + 4 })
     }
 
+    @Test("A voice answers a key going down, along with its sound, until it's sent away")
+    func voice() async throws {
+        player.use(Voices.all[0])
+        player.play(KeyStroke(key: 36, phase: .press))
+        #expect(try await wait { isRunning })
+        try await Task.sleep(for: .milliseconds(300))
+
+        for (voice, sounds) in [(Voices.all[1], 3), (nil, 2)] as [(VoiceProfile?, UInt32)] {
+            player.use(voice)
+            let before = startedCount
+            player.play(KeyStroke(key: 36, phase: .press))
+            player.play(KeyStroke(key: 36, phase: .release))
+            #expect(try await wait { startedCount == before + sounds })
+            try await Task.sleep(for: .milliseconds(60))
+            #expect(startedCount == before + sounds)
+        }
+    }
+
+    @Test("A voice still answers after the speakers have rested")
+    func voiceAfterRest() async throws {
+        player.use(Voices.all[0])
+        player.use(Voices.all[1])
+        for _ in 0..<2 {
+            player.play(KeyStroke(key: 36, phase: .press))
+            #expect(try await wait { isRunning })
+            #expect(try await wait { !isRunning })
+        }
+        let before = startedCount
+        player.play(KeyStroke(key: 51, phase: .press))
+        #expect(try await wait { startedCount == before + 2 })
+    }
+
+    @Test("Sending a voice away ends its demonstration")
+    func hushing() async throws {
+        player.use(Voices.all[0])
+        player.demonstrateVoice()
+        #expect(try await wait { startedCount >= 2 })
+        player.use(nil)
+        try await Task.sleep(for: .milliseconds(100))
+        let before = startedCount
+        // Nothing may be left waiting or talking, long before the demonstration would have been over.
+        #expect(try await wait(upTo: 0.8) { player.inspect { _, mixer in cl_mixer_quiet_frames(mixer) }! > 0 })
+        #expect(startedCount == before)
+    }
+
     @Test("Lets go of the speakers when nobody's typing, and takes them back")
     func idling() async throws {
         #expect(!isRunning)

@@ -1,0 +1,319 @@
+{
+  "lines" : {
+    "caps" : [
+      {
+        "from" : 41.4117,
+        "says" : "I can't hear you!",
+        "to" : 42.4663
+      }
+    ],
+    "command" : [
+      {
+        "from" : 42.5113,
+        "says" : "That's an order!",
+        "to" : 43.4951
+      },
+      {
+        "from" : 43.5401,
+        "says" : "Listen up!",
+        "to" : 44.1806
+      }
+    ],
+    "delete" : [
+      {
+        "from" : 21.957,
+        "says" : "Dishonorable discharge!",
+        "to" : 23.4346
+      },
+      {
+        "from" : 26.5081,
+        "says" : "Retreat! Retreat!",
+        "to" : 27.7912
+      },
+      {
+        "from" : 29.3588,
+        "says" : "Who typed that?!",
+        "to" : 30.2528
+      },
+      {
+        "from" : 31.9911,
+        "says" : "Leave no typo behind!",
+        "to" : 33.5595
+      },
+      {
+        "from" : 34.7919,
+        "says" : "Fix it! Fix it!",
+        "to" : 35.9264
+      }
+    ],
+    "down" : [
+      {
+        "from" : 46.1985,
+        "says" : "Hit the dirt!",
+        "to" : 46.8889
+      }
+    ],
+    "escape" : [
+      {
+        "from" : 35.9714,
+        "says" : "Get back here!",
+        "to" : 36.7775
+      },
+      {
+        "from" : 37.7086,
+        "says" : "Deserter!",
+        "to" : 38.415
+      }
+    ],
+    "left" : [
+      {
+        "from" : 44.2256,
+        "says" : "Left!",
+        "to" : 44.6596
+      }
+    ],
+    "quick" : [
+      {
+        "from" : 0.049,
+        "says" : "Go!",
+        "to" : 0.3743
+      },
+      {
+        "from" : 0.4193,
+        "says" : "Move!",
+        "to" : 0.8902
+      },
+      {
+        "from" : 0.9352,
+        "says" : "Faster!",
+        "to" : 1.4311
+      },
+      {
+        "from" : 1.4761,
+        "says" : "Again!",
+        "to" : 1.9241
+      },
+      {
+        "from" : 1.9691,
+        "says" : "Hup!",
+        "to" : 2.1387
+      },
+      {
+        "from" : 2.1837,
+        "says" : "Next!",
+        "to" : 2.6447
+      },
+      {
+        "from" : 2.6897,
+        "says" : "Push!",
+        "to" : 3.1018
+      },
+      {
+        "from" : 3.1468,
+        "says" : "Work!",
+        "to" : 3.5668
+      },
+      {
+        "from" : 3.6118,
+        "says" : "Now!",
+        "to" : 4.0149
+      },
+      {
+        "from" : 4.0599,
+        "says" : "Quick!",
+        "to" : 4.4111
+      },
+      {
+        "from" : 4.4561,
+        "says" : "Type!",
+        "to" : 4.8862
+      },
+      {
+        "from" : 4.9312,
+        "says" : "Charge!",
+        "to" : 5.5039
+      },
+      {
+        "from" : 5.5489,
+        "says" : "One!",
+        "to" : 5.9081
+      },
+      {
+        "from" : 5.9531,
+        "says" : "Two!",
+        "to" : 6.3222
+      },
+      {
+        "from" : 6.3672,
+        "says" : "Three!",
+        "to" : 6.7494
+      },
+      {
+        "from" : 6.7944,
+        "says" : "Four!",
+        "to" : 7.1875
+      }
+    ],
+    "return" : [
+      {
+        "from" : 20.3055,
+        "says" : "About face!",
+        "to" : 21.2523
+      },
+      {
+        "from" : 24.4046,
+        "says" : "Outstanding!",
+        "to" : 25.4163
+      },
+      {
+        "from" : 27.8362,
+        "says" : "Next line! Move it!",
+        "to" : 29.3138
+      },
+      {
+        "from" : 30.2978,
+        "says" : "Drop and give me twenty words!",
+        "to" : 31.9461
+      },
+      {
+        "from" : 33.6045,
+        "says" : "Mission accomplished!",
+        "to" : 34.7469
+      }
+    ],
+    "right" : [
+      {
+        "from" : 44.7046,
+        "says" : "Right!",
+        "to" : 45.1347
+      }
+    ],
+    "shift" : [
+      {
+        "from" : 39.6714,
+        "says" : "Stand tall!",
+        "to" : 40.6821
+      },
+      {
+        "from" : 40.7271,
+        "says" : "Promoted!",
+        "to" : 41.3667
+      }
+    ],
+    "space" : [
+      {
+        "from" : 19.8354,
+        "says" : "Halt!",
+        "to" : 20.2605
+      },
+      {
+        "from" : 21.2973,
+        "says" : "At ease!",
+        "to" : 21.912
+      },
+      {
+        "from" : 23.4796,
+        "says" : "Gap secured!",
+        "to" : 24.3596
+      },
+      {
+        "from" : 25.4613,
+        "says" : "Breathe, soldier!",
+        "to" : 26.4631
+      }
+    ],
+    "tab" : [
+      {
+        "from" : 36.8225,
+        "says" : "Fall in line!",
+        "to" : 37.6636
+      },
+      {
+        "from" : 38.46,
+        "says" : "Forward, march!",
+        "to" : 39.6264
+      }
+    ],
+    "up" : [
+      {
+        "from" : 45.1797,
+        "says" : "Climb, soldier!",
+        "to" : 46.1535
+      }
+    ],
+    "word" : [
+      {
+        "from" : 7.2325,
+        "says" : "Come on!",
+        "to" : 7.876
+      },
+      {
+        "from" : 7.921,
+        "says" : "Pathetic!",
+        "to" : 8.6933
+      },
+      {
+        "from" : 8.7383,
+        "says" : "Is that all?",
+        "to" : 9.4597
+      },
+      {
+        "from" : 9.5047,
+        "says" : "Eyes front!",
+        "to" : 10.259
+      },
+      {
+        "from" : 10.304,
+        "says" : "My boots type faster!",
+        "to" : 11.7198
+      },
+      {
+        "from" : 11.7648,
+        "says" : "Fingers up!",
+        "to" : 12.4013
+      },
+      {
+        "from" : 12.4463,
+        "says" : "Sloppy!",
+        "to" : 13.1577
+      },
+      {
+        "from" : 13.2027,
+        "says" : "Keep it moving!",
+        "to" : 13.973
+      },
+      {
+        "from" : 14.018,
+        "says" : "Better!",
+        "to" : 14.5009
+      },
+      {
+        "from" : 14.5459,
+        "says" : "Don't you stop!",
+        "to" : 15.5137
+      },
+      {
+        "from" : 15.5587,
+        "says" : "Focus, soldier!",
+        "to" : 16.4696
+      },
+      {
+        "from" : 16.5146,
+        "says" : "What was that?!",
+        "to" : 17.0534
+      },
+      {
+        "from" : 17.0984,
+        "says" : "I've seen faster snails!",
+        "to" : 18.7816
+      },
+      {
+        "from" : 18.8266,
+        "says" : "Show me words!",
+        "to" : 19.7904
+      }
+    ]
+  },
+  "name" : "Drill Sergeant",
+  "summary" : "Drop and give me twenty words"
+}

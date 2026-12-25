@@ -13,8 +13,9 @@ typedef struct CLMixer CLMixer;
 
 /// One sound to play.
 typedef struct {
-    /// Interleaved stereo. The first frame and the last two must be silent (the resampler reads
-    /// around the current frame), and the memory must stay valid while the mixer is in use.
+    /// Interleaved stereo, or a single channel. The first frame and the last two must be silent (the
+    /// resampler reads around the current frame), and the memory must stay valid while the mixer is
+    /// in use.
     const float *_Nonnull frames;
     uint32_t frameCount;
     /// Output frames to wait before the sound starts.
@@ -25,6 +26,9 @@ typedef struct {
     float right;
     /// Playback speed. 1 is as rendered, 1.05 is 5% faster and higher.
     float rate;
+    bool isMono;
+    /// A mouth says one thing at a time: speech that starts fades out the speech before it.
+    bool isSpeech;
 } CLHit;
 
 CLMixer *_Nullable cl_mixer_create(void);
@@ -36,8 +40,9 @@ void cl_mixer_destroy(CLMixer *_Nonnull mixer);
 /// Callers on different threads must take turns.
 bool cl_mixer_push(CLMixer *_Nonnull mixer, CLHit hit);
 
-/// Queues a request to forget sounds that are still waiting out their delay. Sounds already heard
-/// ring out as normal, and hits pushed after this are not affected. Same rules as `cl_mixer_push`.
+/// Queues a request to forget sounds that are still waiting out their delay, and to fade out speech.
+/// Key sounds already heard ring out as normal, and hits pushed after this are not affected. Same rules
+/// as `cl_mixer_push`.
 bool cl_mixer_push_cancel(CLMixer *_Nonnull mixer);
 
 /// 0 to 1. The change glides over a few milliseconds so it doesn't click. Any thread.

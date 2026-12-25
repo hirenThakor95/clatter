@@ -100,13 +100,10 @@ public struct Hand {
         if take == last[slot] { take = (take + Int.random(in: 1..<sounds.count)) % sounds.count }
         last[slot] = take
 
-        // Place the key where it sits on the keyboard, without going all the way to either side.
-        let angle = (0.5 + (spot.x - 0.5) * 0.4) * .pi / 2
-        let strength = pow(10, Float.random(in: -1.5...1.5) / 20) * Float(2).squareRoot()
+        let ears = KeySpot.ears(at: spot.x), strength = pow(10, Float.random(in: -1.5...1.5) / 20)
         return CLHit(frames: sounds[take].frames, frameCount: UInt32(sounds[take].count),
-                     delay: 0, expires: 0,
-                     left: cos(angle) * strength, right: sin(angle) * strength,
-                     rate: spot.pitch * Float.random(in: 0.992...1.008))
+                     delay: 0, expires: 0, left: ears.left * strength, right: ears.right * strength,
+                     rate: spot.pitch * Float.random(in: 0.992...1.008), isMono: false, isSpeech: false)
     }
 }
 

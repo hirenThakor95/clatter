@@ -20,6 +20,7 @@ mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp "$(swift build -c release --show-bin-path)/Clatter" "$app/Contents/MacOS/"
 cp App/Info.plist "$app/Contents/"
 cp App/AppIcon.icns "$app/Contents/Resources/"
+cp -R App/Voices "$app/Contents/Resources/"
 
 # Signed with a developer certificate if there is one, so that macOS sees a rebuild as the same app and
 # the Input Monitoring permission carries over. Without one, every build is a new app to macOS.

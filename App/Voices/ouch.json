@@ -1,0 +1,334 @@
+{
+  "lines" : {
+    "caps" : [
+      {
+        "from" : 44.884,
+        "says" : "Stop shouting!",
+        "to" : 46.1142
+      }
+    ],
+    "command" : [
+      {
+        "from" : 46.8927,
+        "says" : "Yes, boss!",
+        "to" : 47.5791
+      },
+      {
+        "from" : 47.6241,
+        "says" : "What now?",
+        "to" : 48.3006
+      }
+    ],
+    "delete" : [
+      {
+        "from" : 26.2684,
+        "says" : "But I just got here!",
+        "to" : 27.4038
+      },
+      {
+        "from" : 30.3037,
+        "says" : "Noooo!",
+        "to" : 31.3523
+      },
+      {
+        "from" : 34.0944,
+        "says" : "Avenge me!",
+        "to" : 35.1141
+      },
+      {
+        "from" : 36.141,
+        "says" : "Goodbye, cruel keyboard!",
+        "to" : 37.7932
+      },
+      {
+        "from" : 39.3559,
+        "says" : "Was I not good enough?",
+        "to" : 40.3856
+      }
+    ],
+    "down" : [
+      {
+        "from" : 51.1865,
+        "says" : "Look out below!",
+        "to" : 52.2221
+      }
+    ],
+    "escape" : [
+      {
+        "from" : 40.4306,
+        "says" : "Take me with you!",
+        "to" : 41.5869
+      },
+      {
+        "from" : 42.5081,
+        "says" : "Run! Run!",
+        "to" : 43.6844
+      }
+    ],
+    "left" : [
+      {
+        "from" : 48.3456,
+        "says" : "My left foot!",
+        "to" : 49.3054
+      }
+    ],
+    "quick" : [
+      {
+        "from" : 0.049,
+        "says" : "Ow!",
+        "to" : 0.5299
+      },
+      {
+        "from" : 0.5749,
+        "says" : "Oof!",
+        "to" : 0.9311
+      },
+      {
+        "from" : 0.9761,
+        "says" : "Hey!",
+        "to" : 1.4441
+      },
+      {
+        "from" : 1.4891,
+        "says" : "Eek!",
+        "to" : 1.9879
+      },
+      {
+        "from" : 2.0329,
+        "says" : "Ouch!",
+        "to" : 2.6126
+      },
+      {
+        "from" : 2.6576,
+        "says" : "Ack!",
+        "to" : 3.1026
+      },
+      {
+        "from" : 3.1476,
+        "says" : "Oi!",
+        "to" : 3.6036
+      },
+      {
+        "from" : 3.6486,
+        "says" : "Yow!",
+        "to" : 4.2243
+      },
+      {
+        "from" : 4.2693,
+        "says" : "Bonk!",
+        "to" : 4.7472
+      },
+      {
+        "from" : 4.7922,
+        "says" : "Argh!",
+        "to" : 5.343
+      },
+      {
+        "from" : 5.388,
+        "says" : "Help!",
+        "to" : 5.9188
+      },
+      {
+        "from" : 5.9638,
+        "says" : "Ugh!",
+        "to" : 6.3689
+      },
+      {
+        "from" : 7.1783,
+        "says" : "Gah!",
+        "to" : 7.5933
+      },
+      {
+        "from" : 7.6383,
+        "says" : "Whoa!",
+        "to" : 8.252
+      },
+      {
+        "from" : 8.297,
+        "says" : "Ooh!",
+        "to" : 8.8437
+      }
+    ],
+    "return" : [
+      {
+        "from" : 24.601,
+        "says" : "I quit, boss!",
+        "to" : 25.5807
+      },
+      {
+        "from" : 28.2132,
+        "says" : "Tell my wife I love her!",
+        "to" : 29.608
+      },
+      {
+        "from" : 32.3413,
+        "says" : "Every single time!",
+        "to" : 34.0494
+      },
+      {
+        "from" : 35.1591,
+        "says" : "Must you, boss?",
+        "to" : 36.096
+      },
+      {
+        "from" : 37.8382,
+        "says" : "I felt that in my knees!",
+        "to" : 39.3109
+      }
+    ],
+    "right" : [
+      {
+        "from" : 49.3504,
+        "says" : "My other foot!",
+        "to" : 50.2943
+      }
+    ],
+    "shift" : [
+      {
+        "from" : 44.5876,
+        "says" : "Hup!",
+        "to" : 44.839
+      },
+      {
+        "from" : 46.1592,
+        "says" : "Heave!",
+        "to" : 46.8477
+      }
+    ],
+    "space" : [
+      {
+        "from" : 23.196,
+        "says" : "Oof, my back!",
+        "to" : 24.556
+      },
+      {
+        "from" : 25.6257,
+        "says" : "Big one!",
+        "to" : 26.2234
+      },
+      {
+        "from" : 27.4488,
+        "says" : "Flattened!",
+        "to" : 28.1682
+      },
+      {
+        "from" : 29.653,
+        "says" : "Heavy!",
+        "to" : 30.2587
+      },
+      {
+        "from" : 31.3973,
+        "says" : "Squashed!",
+        "to" : 32.2963
+      }
+    ],
+    "tab" : [
+      {
+        "from" : 41.6319,
+        "says" : "Wheee!",
+        "to" : 42.4631
+      },
+      {
+        "from" : 43.7294,
+        "says" : "Mind the gap!",
+        "to" : 44.5426
+      }
+    ],
+    "up" : [
+      {
+        "from" : 50.3393,
+        "says" : "Up we go!",
+        "to" : 51.1415
+      }
+    ],
+    "word" : [
+      {
+        "from" : 6.4139,
+        "says" : "Yikes!",
+        "to" : 7.1333
+      },
+      {
+        "from" : 8.8887,
+        "says" : "Stop it!",
+        "to" : 9.6819
+      },
+      {
+        "from" : 9.7269,
+        "says" : "My nose!",
+        "to" : 10.6828
+      },
+      {
+        "from" : 10.7278,
+        "says" : "Careful!",
+        "to" : 11.4741
+      },
+      {
+        "from" : 11.5191,
+        "says" : "Not again!",
+        "to" : 12.4889
+      },
+      {
+        "from" : 12.5339,
+        "says" : "Rude!",
+        "to" : 13.2343
+      },
+      {
+        "from" : 13.2793,
+        "says" : "My toe!",
+        "to" : 14.1713
+      },
+      {
+        "from" : 14.2163,
+        "says" : "Why me?",
+        "to" : 15.2061
+      },
+      {
+        "from" : 15.2511,
+        "says" : "My hat!",
+        "to" : 16.0662
+      },
+      {
+        "from" : 16.1112,
+        "says" : "Mercy!",
+        "to" : 16.9573
+      },
+      {
+        "from" : 17.0023,
+        "says" : "Easy!",
+        "to" : 17.7386
+      },
+      {
+        "from" : 17.7836,
+        "says" : "Watch it!",
+        "to" : 18.517
+      },
+      {
+        "from" : 18.562,
+        "says" : "My ear!",
+        "to" : 19.4051
+      },
+      {
+        "from" : 19.4501,
+        "says" : "Too hard!",
+        "to" : 20.4159
+      },
+      {
+        "from" : 20.4609,
+        "says" : "Please!",
+        "to" : 21.2421
+      },
+      {
+        "from" : 21.2871,
+        "says" : "What did I do?",
+        "to" : 22.1841
+      },
+      {
+        "from" : 22.2291,
+        "says" : "I live here!",
+        "to" : 23.151
+      }
+    ]
+  },
+  "name" : "Ouch!",
+  "summary" : "Someone lives under your keys"
+}

@@ -1,0 +1,344 @@
+{
+  "lines" : {
+    "caps" : [
+      {
+        "from" : 46.5625,
+        "says" : "No need to shout.",
+        "to" : 47.6611
+      }
+    ],
+    "command" : [
+      {
+        "from" : 47.7061,
+        "says" : "Yes?",
+        "to" : 48.192
+      },
+      {
+        "from" : 48.237,
+        "says" : "Bossy.",
+        "to" : 48.7528
+      }
+    ],
+    "delete" : [
+      {
+        "from" : 25.7297,
+        "says" : "Shh. It never happened.",
+        "to" : 27.4758
+      },
+      {
+        "from" : 30.5692,
+        "says" : "What typo?",
+        "to" : 31.3664
+      },
+      {
+        "from" : 33.8321,
+        "says" : "Oops.",
+        "to" : 34.331
+      },
+      {
+        "from" : 35.3978,
+        "says" : "I liked that one.",
+        "to" : 36.3297
+      },
+      {
+        "from" : 38.481,
+        "says" : "Nobody saw.",
+        "to" : 39.2862
+      },
+      {
+        "from" : 40.2133,
+        "says" : "Changed your mind?",
+        "to" : 40.9696
+      }
+    ],
+    "down" : [
+      {
+        "from" : 50.8854,
+        "says" : "Mind the step.",
+        "to" : 51.6916
+      }
+    ],
+    "escape" : [
+      {
+        "from" : 39.3312,
+        "says" : "Leaving so soon?",
+        "to" : 40.1683
+      },
+      {
+        "from" : 41.0146,
+        "says" : "Was it something I said?",
+        "to" : 42.0333
+      }
+    ],
+    "left" : [
+      {
+        "from" : 48.7978,
+        "says" : "To the left.",
+        "to" : 49.4623
+      }
+    ],
+    "quick" : [
+      {
+        "from" : 0.049,
+        "says" : "Oh!",
+        "to" : 0.3244
+      },
+      {
+        "from" : 0.3694,
+        "says" : "Psst.",
+        "to" : 0.6757
+      },
+      {
+        "from" : 0.7207,
+        "says" : "Sweet.",
+        "to" : 1.5279
+      },
+      {
+        "from" : 1.5729,
+        "says" : "Ha!",
+        "to" : 1.8094
+      },
+      {
+        "from" : 1.8544,
+        "says" : "Classy.",
+        "to" : 2.6276
+      },
+      {
+        "from" : 2.6726,
+        "says" : "Hey.",
+        "to" : 3.0717
+      },
+      {
+        "from" : 3.1167,
+        "says" : "Shh.",
+        "to" : 3.6066
+      },
+      {
+        "from" : 3.6516,
+        "says" : "Wow.",
+        "to" : 4.2473
+      },
+      {
+        "from" : 4.2923,
+        "says" : "Cute.",
+        "to" : 4.7413
+      },
+      {
+        "from" : 4.7863,
+        "says" : "Huh?",
+        "to" : 5.0776
+      },
+      {
+        "from" : 5.1226,
+        "says" : "Sharp.",
+        "to" : 5.7233
+      },
+      {
+        "from" : 5.7683,
+        "says" : "Aww.",
+        "to" : 6.3978
+      },
+      {
+        "from" : 6.4428,
+        "says" : "Hi.",
+        "to" : 6.826
+      },
+      {
+        "from" : 6.871,
+        "says" : "Sure.",
+        "to" : 7.296
+      },
+      {
+        "from" : 7.341,
+        "says" : "Yum.",
+        "to" : 7.9636
+      },
+      {
+        "from" : 8.0086,
+        "says" : "Crisp.",
+        "to" : 8.6242
+      }
+    ],
+    "return" : [
+      {
+        "from" : 23.0646,
+        "says" : "Send it. I dare you.",
+        "to" : 24.8834
+      },
+      {
+        "from" : 28.1195,
+        "says" : "New line. New us.",
+        "to" : 29.7887
+      },
+      {
+        "from" : 32.6008,
+        "says" : "So decisive.",
+        "to" : 33.7871
+      },
+      {
+        "from" : 34.376,
+        "says" : "Next line, darling.",
+        "to" : 35.3528
+      },
+      {
+        "from" : 36.3747,
+        "says" : "You finish sentences beautifully.",
+        "to" : 38.436
+      }
+    ],
+    "right" : [
+      {
+        "from" : 49.5073,
+        "says" : "To the right.",
+        "to" : 50.1987
+      }
+    ],
+    "shift" : [
+      {
+        "from" : 45.0787,
+        "says" : "Oh, my.",
+        "to" : 45.8689
+      },
+      {
+        "from" : 45.9139,
+        "says" : "Fancy.",
+        "to" : 46.5175
+      }
+    ],
+    "space" : [
+      {
+        "from" : 22.5017,
+        "says" : "Roomy.",
+        "to" : 23.0196
+      },
+      {
+        "from" : 24.9284,
+        "says" : "Breathe.",
+        "to" : 25.6847
+      },
+      {
+        "from" : 27.5208,
+        "says" : "Cosy.",
+        "to" : 28.0745
+      },
+      {
+        "from" : 29.8337,
+        "says" : "Room for two?",
+        "to" : 30.5242
+      },
+      {
+        "from" : 31.4114,
+        "says" : "Space, darling.",
+        "to" : 32.5558
+      }
+    ],
+    "tab" : [
+      {
+        "from" : 42.0783,
+        "says" : "Oh, indentation.",
+        "to" : 43.5859
+      },
+      {
+        "from" : 43.6309,
+        "says" : "Ooh, skipping ahead.",
+        "to" : 45.0337
+      }
+    ],
+    "up" : [
+      {
+        "from" : 50.2437,
+        "says" : "Higher.",
+        "to" : 50.8404
+      }
+    ],
+    "word" : [
+      {
+        "from" : 8.6692,
+        "says" : "Oh, you.",
+        "to" : 9.6291
+      },
+      {
+        "from" : 9.6741,
+        "says" : "Lovely.",
+        "to" : 10.4024
+      },
+      {
+        "from" : 10.4474,
+        "says" : "Cheeky.",
+        "to" : 11.074
+      },
+      {
+        "from" : 11.119,
+        "says" : "That tickles.",
+        "to" : 12.1257
+      },
+      {
+        "from" : 12.1707,
+        "says" : "Darling.",
+        "to" : 12.7963
+      },
+      {
+        "from" : 12.8413,
+        "says" : "So quick.",
+        "to" : 13.7513
+      },
+      {
+        "from" : 13.7963,
+        "says" : "Smooth.",
+        "to" : 14.5316
+      },
+      {
+        "from" : 14.5766,
+        "says" : "Hello, you.",
+        "to" : 15.2441
+      },
+      {
+        "from" : 15.2891,
+        "says" : "Again?",
+        "to" : 15.8349
+      },
+      {
+        "from" : 15.8799,
+        "says" : "Such style.",
+        "to" : 16.9963
+      },
+      {
+        "from" : 17.0413,
+        "says" : "I saw that.",
+        "to" : 17.8355
+      },
+      {
+        "from" : 17.8805,
+        "says" : "Gently.",
+        "to" : 18.4862
+      },
+      {
+        "from" : 18.5312,
+        "says" : "Bold choice.",
+        "to" : 19.4112
+      },
+      {
+        "from" : 19.4562,
+        "says" : "Oh, clever.",
+        "to" : 20.3971
+      },
+      {
+        "from" : 20.4421,
+        "says" : "Go on.",
+        "to" : 20.9848
+      },
+      {
+        "from" : 21.0298,
+        "says" : "Careful, now.",
+        "to" : 21.9108
+      },
+      {
+        "from" : 21.9558,
+        "says" : "(giggles)",
+        "to" : 22.4567
+      }
+    ]
+  },
+  "name" : "Sweet Whisper",
+  "summary" : "Thinks the world of your typing"
+}

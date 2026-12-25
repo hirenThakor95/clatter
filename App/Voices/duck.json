@@ -1,0 +1,289 @@
+{
+  "lines" : {
+    "caps" : [
+      {
+        "from" : 35.2609,
+        "says" : "Quaaack!",
+        "to" : 36.1858
+      }
+    ],
+    "command" : [
+      {
+        "from" : 36.2308,
+        "says" : "Bread first!",
+        "to" : 37.2415
+      },
+      {
+        "from" : 37.2865,
+        "says" : "Quacktain speaking!",
+        "to" : 38.4259
+      }
+    ],
+    "delete" : [
+      {
+        "from" : 22.5153,
+        "says" : "Fowl play!",
+        "to" : 23.3644
+      },
+      {
+        "from" : 24.9551,
+        "says" : "What the duck?!",
+        "to" : 26.0257
+      },
+      {
+        "from" : 27.2222,
+        "says" : "You egg!",
+        "to" : 28.0613
+      },
+      {
+        "from" : 29.1451,
+        "says" : "I ate that one!",
+        "to" : 30.1259
+      }
+    ],
+    "down" : [
+      {
+        "from" : 40.5066,
+        "says" : "Dive!",
+        "to" : 41.1023
+      }
+    ],
+    "escape" : [
+      {
+        "from" : 30.1709,
+        "says" : "I'm flying south!",
+        "to" : 31.2903
+      },
+      {
+        "from" : 31.3353,
+        "says" : "Duck and cover!",
+        "to" : 32.2353
+      }
+    ],
+    "left" : [
+      {
+        "from" : 38.4709,
+        "says" : "Duck left!",
+        "to" : 39.1474
+      }
+    ],
+    "quick" : [
+      {
+        "from" : 0.049,
+        "says" : "Quack!",
+        "to" : 0.4691
+      },
+      {
+        "from" : 0.5141,
+        "says" : "Hey!",
+        "to" : 0.8074
+      },
+      {
+        "from" : 0.8524,
+        "says" : "Huh?!",
+        "to" : 1.1477
+      },
+      {
+        "from" : 1.1927,
+        "says" : "Bread!",
+        "to" : 1.6228
+      },
+      {
+        "from" : 1.6678,
+        "says" : "Shoo!",
+        "to" : 2.0409
+      },
+      {
+        "from" : 2.0859,
+        "says" : "Bah!",
+        "to" : 2.4122
+      },
+      {
+        "from" : 2.4572,
+        "says" : "Whack!",
+        "to" : 2.8892
+      },
+      {
+        "from" : 2.9342,
+        "says" : "Quack?",
+        "to" : 3.4062
+      },
+      {
+        "from" : 3.4512,
+        "says" : "Ack!",
+        "to" : 3.8363
+      },
+      {
+        "from" : 3.8813,
+        "says" : "Crumbs!",
+        "to" : 4.5269
+      },
+      {
+        "from" : 4.5719,
+        "says" : "Humph!",
+        "to" : 4.8682
+      },
+      {
+        "from" : 4.9132,
+        "says" : "What?!",
+        "to" : 5.3362
+      },
+      {
+        "from" : 5.3812,
+        "says" : "Peck!",
+        "to" : 5.7494
+      },
+      {
+        "from" : 5.7944,
+        "says" : "Honk?",
+        "to" : 6.2454
+      },
+      {
+        "from" : 6.2904,
+        "says" : "Flap!",
+        "to" : 6.6885
+      },
+      {
+        "from" : 6.7335,
+        "says" : "Scram!",
+        "to" : 7.389
+      }
+    ],
+    "return" : [
+      {
+        "from" : 20.3451,
+        "says" : "Put it on my bill!",
+        "to" : 21.4416
+      },
+      {
+        "from" : 23.8914,
+        "says" : "Ducks in a row!",
+        "to" : 24.9101
+      },
+      {
+        "from" : 26.0707,
+        "says" : "Bread, now!",
+        "to" : 27.1772
+      },
+      {
+        "from" : 28.1063,
+        "says" : "Back to the pond!",
+        "to" : 29.1001
+      }
+    ],
+    "right" : [
+      {
+        "from" : 39.1924,
+        "says" : "Duck right!",
+        "to" : 39.8958
+      }
+    ],
+    "shift" : [
+      {
+        "from" : 33.4567,
+        "says" : "Tippy-toes!",
+        "to" : 34.238
+      },
+      {
+        "from" : 34.283,
+        "says" : "Big quack!",
+        "to" : 35.2159
+      }
+    ],
+    "space" : [
+      {
+        "from" : 19.4849,
+        "says" : "Splash!",
+        "to" : 20.3001
+      },
+      {
+        "from" : 21.4866,
+        "says" : "Personal space!",
+        "to" : 22.4703
+      },
+      {
+        "from" : 23.4094,
+        "says" : "Duck!",
+        "to" : 23.8464
+      },
+      {
+        "from" : 41.1473,
+        "says" : "Quack, quack, quack!",
+        "to" : 42.2608
+      }
+    ],
+    "tab" : [
+      {
+        "from" : 32.2803,
+        "says" : "Waddle, waddle, waddle!",
+        "to" : 33.4117
+      }
+    ],
+    "up" : [
+      {
+        "from" : 39.9408,
+        "says" : "Fly!",
+        "to" : 40.4616
+      }
+    ],
+    "word" : [
+      {
+        "from" : 7.434,
+        "says" : "Oh, quack!",
+        "to" : 8.32
+      },
+      {
+        "from" : 8.365,
+        "says" : "Where's my bread?",
+        "to" : 9.3239
+      },
+      {
+        "from" : 9.3689,
+        "says" : "Not the beak!",
+        "to" : 10.3297
+      },
+      {
+        "from" : 10.3747,
+        "says" : "Mind the feathers!",
+        "to" : 11.5021
+      },
+      {
+        "from" : 11.5471,
+        "says" : "That's my pond!",
+        "to" : 12.7434
+      },
+      {
+        "from" : 12.7884,
+        "says" : "Do I look like a keyboard?",
+        "to" : 14.1773
+      },
+      {
+        "from" : 14.2223,
+        "says" : "Quit poking me!",
+        "to" : 15.1971
+      },
+      {
+        "from" : 15.2421,
+        "says" : "I was napping!",
+        "to" : 16.2558
+      },
+      {
+        "from" : 16.3008,
+        "says" : "Who let you type?",
+        "to" : 17.2656
+      },
+      {
+        "from" : 17.3106,
+        "says" : "I'm not a goose!",
+        "to" : 18.3642
+      },
+      {
+        "from" : 18.4092,
+        "says" : "You're ruffling me!",
+        "to" : 19.4399
+      }
+    ]
+  },
+  "name" : "Grumpy Duck",
+  "summary" : "Wanted bread, got typing"
+}

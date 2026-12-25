@@ -15,6 +15,7 @@ struct PanelView: View {
                 }
             }
             .padding(.horizontal, -8)
+            if !model.voices.isEmpty { voice }
             volume
             Divider()
             footer
@@ -39,6 +40,24 @@ struct PanelView: View {
     private var status: String {
         if !model.isOn { return "Off" }
         return model.needsAccess ? "Waiting for permission" : "Playing as you type"
+    }
+
+    private var voice: some View {
+        VStack(alignment: .leading, spacing: 1) {
+            HStack {
+                Text("Voice")
+                Spacer()
+                Picker("Voice", selection: Binding { model.voice?.id } set: { id in model.select(model.voices.first { $0.id == id }) }) {
+                    Text("None").tag(String?.none)
+                    Divider()
+                    ForEach(model.voices) { Text($0.name).tag(Optional($0.id)) }
+                }
+                .labelsHidden()
+                .fixedSize()
+            }
+            Text(model.voice?.summary ?? "Someone to answer your keys").font(.caption).foregroundStyle(.secondary)
+        }
+        .help("Plays along with the key sounds. The voices are AI-generated, with ElevenLabs.")
     }
 
     private var volume: some View {

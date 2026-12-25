@@ -10,6 +10,7 @@ final class AppModel {
     var isOn: Bool {
         didSet {
             defaults.set(isOn, forKey: "isOn")
+            if !isOn { player.hush() }
             updateListening()
         }
     }
@@ -23,6 +24,10 @@ final class AppModel {
     }
 
     private(set) var profile: SwitchProfile
+    /// Who answers the keys, if anyone.
+    private(set) var voice: VoiceProfile?
+    /// Empty when the app is run without being built into a bundle.
+    let voices = Bundle.main.resourceURL.map { VoiceProfile.all(in: $0.appending(path: "Voices")) } ?? []
     private(set) var needsAccess = false
     /// The user has been sent to System Settings, so extra help is in order if that didn't do it.
     private(set) var hasAskedForAccess = false
@@ -43,12 +48,17 @@ final class AppModel {
         volume = defaults.double(forKey: "volume")
         let saved = defaults.string(forKey: "switch")
         profile = SwitchProfile.all.first { $0.id == saved } ?? SwitchProfile.all[0]
+        let savedVoice = defaults.string(forKey: "voice")
+        voice = voices.first { $0.id == savedVoice }
         listener = KeyListener { [player] stroke in player.play(stroke) }
     }
 
     func start() {
         player.setVolume(volume)
-        preparation.async { [player, profile] in player.use(profile) }
+        preparation.async { [player, profile, voice] in
+            player.use(profile)
+            player.use(voice)
+        }
         needsAccess = !KeyListener.isAllowed
         updateListening()
     }
@@ -69,6 +79,16 @@ final class AppModel {
         preparation.async { [player] in
             player.use(profile)
             player.demonstrate()
+        }
+    }
+
+    /// Switches to a voice and lets the user hear it, or stops the talking at once.
+    func select(_ voice: VoiceProfile?) {
+        self.voice = voice
+        defaults.set(voice?.id, forKey: "voice")
+        preparation.async { [player] in
+            player.use(voice)
+            if voice != nil { player.demonstrateVoice() }
         }
     }
 

@@ -5,7 +5,7 @@ import Foundation
 package enum Synth {
     package static let sampleRate = 44_100.0
 
-    static func frames(_ milliseconds: Double) -> Int {
+    package static func frames(_ milliseconds: Double) -> Int {
         Int((milliseconds / 1000 * sampleRate).rounded())
     }
 

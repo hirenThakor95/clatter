@@ -9,15 +9,21 @@
 // Fast typing keeps about six sounds going at once, so this leaves plenty of room.
 enum { kVoiceCount = 32, kQueueSize = 64 };
 
+// Speech that's interrupted takes this many frames to fade out, about 40 ms.
+enum { kHushFrames = 1764 };
+static const uint32_t kNever = UINT32_MAX;
+
 typedef struct {
     CLHit hit;
     double position; // in the hit's frames
+    uint32_t hushIn; // output frames until something else is said and this has to fade out
+    uint32_t hushed; // how many frames of the fade have gone by
     bool active;
 } Voice;
 
 typedef struct {
     CLHit hit;
-    bool cancels; // not a hit: forget everything that hasn't started
+    bool cancels; // not a hit: forget everything that hasn't started, and stop talking
 } Entry;
 
 struct CLMixer {
@@ -99,6 +105,18 @@ static Voice *next_voice(CLMixer *mixer) {
     return best;
 }
 
+/// Whichever of two pieces of speech starts first makes way for the other.
+static void take_turns(CLMixer *mixer, Voice *newest) {
+    for (int i = 0; i < kVoiceCount; i++) {
+        Voice *other = &mixer->voices[i];
+        if (other == newest || !other->active || !other->hit.isSpeech) continue;
+        bool isLater = other->hit.delay > newest->hit.delay;
+        Voice *first = isLater ? newest : other;
+        uint32_t starts = isLater ? other->hit.delay : newest->hit.delay;
+        if (starts < first->hushIn) first->hushIn = starts;
+    }
+}
+
 static void start_queued_hits(CLMixer *mixer) {
     uint32_t read = atomic_load_explicit(&mixer->read, memory_order_relaxed);
     uint32_t written = atomic_load_explicit(&mixer->written, memory_order_acquire);
@@ -110,7 +128,9 @@ static void start_queued_hits(CLMixer *mixer) {
         Entry entry = mixer->queue[read % kQueueSize];
         if (entry.cancels) {
             for (int i = 0; i < kVoiceCount; i++) {
-                if (mixer->voices[i].hit.delay > 0) mixer->voices[i].active = false;
+                Voice *voice = &mixer->voices[i];
+                if (voice->hit.delay > 0) voice->active = false;
+                if (voice->hit.isSpeech) voice->hushIn = 0;
             }
             continue;
         }
@@ -119,7 +139,10 @@ static void start_queued_hits(CLMixer *mixer) {
         Voice *voice = next_voice(mixer);
         voice->hit = hit;
         voice->position = 1; // frame 0 is the silent lead-in
+        voice->hushIn = kNever;
+        voice->hushed = 0;
         voice->active = true;
+        if (hit.isSpeech) take_turns(mixer, voice);
         atomic_fetch_add_explicit(&mixer->startedCount, 1, memory_order_relaxed);
     }
     atomic_store_explicit(&mixer->read, read, memory_order_release);
@@ -140,19 +163,24 @@ static void mix_voice(Voice *voice, float *out, uint32_t frames) {
     uint32_t start = voice->hit.delay < frames ? voice->hit.delay : frames;
     voice->hit.delay -= start;
 
-    const float left = voice->hit.left;
-    const float right = voice->hit.right;
+    const uint32_t hush = voice->hushIn; // from here on it fades out
+    if (hush != kNever) voice->hushIn = hush > frames ? hush - frames : 0;
+
+    const int channels = voice->hit.isMono ? 1 : 2;
     const double end = (double)voice->hit.frameCount - 2;
     for (uint32_t i = start; i < frames; i++) {
-        if (voice->position >= end) {
+        float level = 1;
+        if (i >= hush) level = 1 - (float)++voice->hushed / kHushFrames;
+        if (voice->position >= end || level <= 0) {
             voice->active = false;
             return;
         }
         uint32_t index = (uint32_t)voice->position;
         float t = (float)(voice->position - index);
-        const float *s = voice->hit.frames + 2 * (size_t)(index - 1);
-        out[2 * i] += left * interpolate(s[0], s[2], s[4], s[6], t);
-        out[2 * i + 1] += right * interpolate(s[1], s[3], s[5], s[7], t);
+        const float *l = voice->hit.frames + (size_t)channels * (index - 1);
+        const float *r = l + channels - 1;
+        out[2 * i] += level * voice->hit.left * interpolate(l[0], l[channels], l[2 * channels], l[3 * channels], t);
+        out[2 * i + 1] += level * voice->hit.right * interpolate(r[0], r[channels], r[2 * channels], r[3 * channels], t);
         voice->position += voice->hit.rate;
     }
 }

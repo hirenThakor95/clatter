@@ -1,3 +1,5 @@
+import Foundation
+
 /// How a key is built, which decides how it sounds.
 public enum KeyShape: Hashable, Sendable {
     /// A one-letter key. The zone is where it sits on the plate; each zone rings a little differently.
@@ -21,6 +23,13 @@ public struct KeySpot: Sendable {
     /// Keys this table doesn't know sound like a letter in the middle.
     public init(key: UInt16) {
         self = Self.known[key] ?? KeySpot(key: key, shape: nil, row: 2, x: 0.5)
+    }
+
+    /// How loud something is in each ear when it's heard from a place on the keyboard, 0 being the left
+    /// edge and 1 the right. It never goes all the way to either side.
+    static func ears(at x: Float) -> (left: Float, right: Float) {
+        let angle = (0.5 + (x - 0.5) * 0.4) * .pi / 2
+        return (cos(angle) * Float(2).squareRoot(), sin(angle) * Float(2).squareRoot())
     }
 
     private init(key: UInt16, shape: KeyShape?, row: Int, x: Float) {

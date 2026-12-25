@@ -13,13 +13,14 @@ private final class Output: @unchecked Sendable {
     }
 
     /// The same mono samples in both ears, with the silent frames the mixer needs around them.
-    func hit(_ samples: [Float], delay: UInt32 = 0, expires: UInt64 = 0, left: Float = 1, right: Float = 1, rate: Float = 1) -> CLHit {
-        let padded = ([0] + samples + [0, 0]).flatMap { [$0, $0] }
+    func hit(_ samples: [Float], delay: UInt32 = 0, expires: UInt64 = 0, left: Float = 1, right: Float = 1, rate: Float = 1,
+             isMono: Bool = false, isSpeech: Bool = false) -> CLHit {
+        let padded = ([0] + samples + [0, 0]).flatMap { isMono ? [$0] : [$0, $0] }
         let frames = UnsafeMutablePointer<Float>.allocate(capacity: padded.count)
         frames.initialize(from: padded, count: padded.count)
         sounds.append(frames)
         return CLHit(frames: frames, frameCount: UInt32(samples.count + 3), delay: delay, expires: expires,
-                     left: left, right: right, rate: rate)
+                     left: left, right: right, rate: rate, isMono: isMono, isSpeech: isSpeech)
     }
 
     func render(_ frames: Int) -> (left: [Float], right: [Float]) {
@@ -51,6 +52,71 @@ struct MixerTests {
         let (left, right) = output.render(6)
         #expect(left == [0.1, 0.2, 0.3, 0.4, 0, 0])
         #expect(right == [0.05, 0.1, 0.15, 0.2, 0, 0])
+    }
+
+    @Test("Plays a single channel in both ears")
+    func mono() {
+        #expect(cl_mixer_push(mixer, output.hit([0.1, 0.2, 0.3, 0.4], left: 1, right: 0.5, isMono: true)))
+        let (left, right) = output.render(6)
+        #expect(left == [0.1, 0.2, 0.3, 0.4, 0, 0])
+        #expect(right == [0.05, 0.1, 0.15, 0.2, 0, 0])
+    }
+
+    /// Speech on the left, one key sound on the right.
+    private func speech(_ level: Float, delay: UInt32 = 0) -> CLHit {
+        output.hit([Float](repeating: level, count: 20_000), delay: delay, left: 1, right: 0, isSpeech: true)
+    }
+
+    @Test("Speech fades out when something else is said, and key sounds don't")
+    func takingTurns() {
+        #expect(cl_mixer_push(mixer, output.hit([Float](repeating: 0.3, count: 20_000), left: 0, right: 1)))
+        #expect(cl_mixer_push(mixer, speech(0.5)))
+        #expect(output.render(100).left.allSatisfy { $0 == 0.5 })
+
+        #expect(cl_mixer_push(mixer, speech(0.001, delay: 50)))
+        let (left, right) = output.render(3000)
+        #expect(left[..<50].allSatisfy { $0 == 0.5 })
+        #expect(zip(left[49...], left[50...]).allSatisfy { abs($0 - $1) < 0.002 }, "it has to fade without a click")
+        #expect(left[900] > 0.2 && left[900] < 0.3)
+        #expect(left[2000...].allSatisfy { abs($0 - 0.001) < 1e-6 }, "only the newest is left")
+        #expect(right.allSatisfy { $0 == 0.3 })
+    }
+
+    @Test("Speech makes way for what's due after it, whichever was asked for first", arguments: [true, false])
+    func order(laterFirst: Bool) {
+        let now = speech(0.5), later = speech(0.25, delay: 1000)
+        for hit in laterFirst ? [later, now] : [now, later] { #expect(cl_mixer_push(mixer, hit)) }
+        // In small pieces, as the speakers ask for it.
+        let heard = (0..<40).flatMap { _ in output.render(128).left }
+        #expect(heard[..<1000].allSatisfy { $0 == 0.5 })
+        #expect(heard[1000] > 0.7)
+        #expect(heard[3000...].allSatisfy { $0 == 0.25 })
+    }
+
+    @Test("Three in a row each make way for the next, also in places that have been used before")
+    func threeTurns() {
+        for _ in 0..<3 {
+            for (level, delay) in [(0.5, 0), (0.25, 3000), (0.125, 6000)] as [(Float, UInt32)] { #expect(cl_mixer_push(mixer, speech(level, delay: delay))) }
+            let heard = output.render(30_000).left
+            #expect(heard[..<3000].allSatisfy { $0 == 0.5 })
+            #expect(heard[3882] > 0.45 && heard[3882] < 0.55, "halfway through the fade")
+            #expect(heard[5000..<6000].allSatisfy { $0 == 0.25 })
+            #expect(heard[8000..<25_000].allSatisfy { $0 == 0.125 })
+            #expect(heard.last == 0)
+        }
+    }
+
+    @Test("Cancelling also ends speech, but lets key sounds ring out")
+    func cancelSpeech() {
+        #expect(cl_mixer_push(mixer, output.hit([Float](repeating: 0.3, count: 20_000), left: 0, right: 1)))
+        #expect(cl_mixer_push(mixer, speech(0.5)))
+        #expect(cl_mixer_push(mixer, speech(0.25, delay: 5000)))
+        #expect(output.render(100).left.allSatisfy { $0 == 0.5 })
+        #expect(cl_mixer_push_cancel(mixer))
+        let (left, right) = output.render(10_000)
+        #expect(zip(left, left.dropFirst()).allSatisfy { abs($0 - $1) < 0.002 })
+        #expect(left[2000...].allSatisfy { $0 == 0 })
+        #expect(right.allSatisfy { $0 == 0.3 })
     }
 
     @Test("Starts a delayed sound on the right frame", arguments: [0, 1, 7, 8, 9, 30])

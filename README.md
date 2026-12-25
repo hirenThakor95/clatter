@@ -8,7 +8,7 @@ https://github.com/user-attachments/assets/6c9bb7ed-3c4a-4443-aeed-ead3907aeae7
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/panel-dark.png">
-  <img src="docs/panel-light.png" width="300" alt="The Clatter window: an on/off switch, six keyboard sounds to choose from, a volume slider, and a checkbox to open it at login.">
+  <img src="docs/panel-light.png" width="300" alt="The Clatter window: an on/off switch, six keyboard sounds to choose from, a menu with voices, a volume slider, and a checkbox to open it at login.">
 </picture>
 
 ## The sounds
@@ -23,6 +23,19 @@ https://github.com/user-attachments/assets/6c9bb7ed-3c4a-4443-aeed-ead3907aeae7
 | **Vintage Spring** | Loud snap that rings like metal. Like an IBM Model M. |
 
 None of these are recordings. Clatter makes them on your Mac from a description of what happens inside each switch: which parts hit each other, when, how hard, and how they ring. Neighbouring keys differ a little in pitch, each one is heard from its own place between left and right, big keys rattle, and no two presses are quite the same. Expect the character of each switch rather than an exact copy.
+
+## The voices
+
+Want company? Pick a voice, and someone answers your keys, on top of the keyboard sound.
+
+| | |
+|---|---|
+| **Sweet Whisper** | A lady who thinks the world of your typing, and tells you so from very close by. |
+| **Ouch!** | Someone lives under your keys, and you keep hitting them on the head. |
+| **Drill Sergeant** | Wants twenty words out of you. Now. |
+| **Grumpy Duck** | Wanted bread, got typing. |
+
+Return, delete, escape and the other special keys get lines of their own. Letters are answered at random, so nobody can tell from the voice what you type. The faster you type, the shorter the answers. The voices are AI-generated, with [ElevenLabs](https://elevenlabs.io).
 
 ## Install
 
@@ -69,6 +82,8 @@ swift run -c release clatter-lab   # lists tools to measure, draw and export the
 | [`Synth.swift`](Sources/ClatterKit/Synth.swift), [`SoundBank.swift`](Sources/ClatterKit/SoundBank.swift) | Turn that into sounds, matched in loudness so that no key sticks out. |
 | [`KeyListener.swift`](Sources/ClatterKit/KeyListener.swift), [`KeyStroke.swift`](Sources/ClatterKit/KeyStroke.swift) | Hear the keyboard. |
 | [`SoundPlayer.swift`](Sources/ClatterKit/SoundPlayer.swift), [`mixer.c`](Sources/ClatterMixer/mixer.c) | Play the sounds. On the test Mac's speakers that takes about 12 ms, or 40 ms for the first key after a pause. |
+| [`VoiceProfile.swift`](Sources/ClatterKit/VoiceProfile.swift), [`VoiceBank.swift`](Sources/ClatterKit/VoiceBank.swift) | Decide who says what to which key, and when. |
+| [`App/Voices`](App/Voices) | The voices: a recording of each, and a list of its lines. `clatter-lab voice` makes them. |
 | [`Sources/Clatter`](Sources/Clatter) | The menu bar app. |
 
 ## Remove it
@@ -78,6 +93,8 @@ Quit Clatter, delete it from Applications, and take it off the Input Monitoring 
 ## License
 
 Clatter is under the [MIT License](LICENSE). Do what you like with it, as long as the copyright notice stays with it.
+
+That doesn't go for the recordings in [`App/Voices`](App/Voices). They were made with ElevenLabs, so its [terms](https://elevenlabs.io/terms-of-use) and [use policy](https://elevenlabs.io/use-policy) apply to them.
 
 ---
 
